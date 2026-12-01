@@ -57,19 +57,28 @@
   "v504-topic-05": "releases.html#v504-topic-05",
   "v504-topic-06": "releases.html#v504-topic-06",
   "v504-ui": "releases.html#v504-ui",
-  "v505-topic-01": "product-answers.html#v505-topic-01",
-  "v505-topic-02": "product-answers.html#v505-topic-02",
-  "v505-topic-04": "product-collaboration.html#v505-topic-04",
-  "v505-topic-06": "product-memory.html#v505-topic-06",
-  "v505-topic-07": "product-agents.html#v505-topic-07",
-  "v505-topic-09": "product-operations.html#v505-topic-09",
-  "v505-ui": "product-operations.html#v505-ui",
+  "v505-context": "releases.html#v505-context",
+  "v505-topic-01": "releases.html#v505-topic-01",
+  "v505-topic-02": "releases.html#v505-topic-02",
+  "v505-topic-04": "releases.html#v505-topic-04",
+  "v505-topic-06": "releases.html#v505-topic-06",
+  "v505-topic-07": "releases.html#v505-topic-07",
+  "v505-topic-09": "releases.html#v505-topic-09",
+  "v505-ui": "releases.html#v505-ui",
+  "v506-topic-01": "product-knowledge.html#v506-topic-01",
+  "v506-topic-02": "product-collaboration.html#v506-topic-02",
+  "v506-topic-03": "product-operations.html#v506-topic-03",
+  "v506-topic-04": "product-operations.html#v506-topic-04",
+  "v506-topic-05": "product-collaboration.html#v506-topic-05",
+  "v506-topic-06": "product-collaboration.html#v506-topic-06",
+  "v506-ui": "product-operations.html#v506-ui",
   "wallboard": "product-models.html#wallboard",
   "work": "product-collaboration.html#work"
 };
   function followProductBookmark() {
-    if (document.body.dataset.page !== 'product' || document.body.hasAttribute('data-product-detail')) return;
+    if (document.body.dataset.page !== 'product') return;
     var target = destinations[decodeURIComponent(location.hash.slice(1))];
+    if (document.body.hasAttribute('data-product-detail') && !target?.startsWith('releases.html#')) return;
     if (target) location.replace(target);
   }
   followProductBookmark();

@@ -290,3 +290,35 @@ if (document.body.dataset.page === 'home' && location.hash === '#v504-release') 
   }
   openMovedRelease(); window.addEventListener('hashchange', openMovedRelease);
 })();
+
+if (['product', 'architecture'].includes(document.body.dataset.page) && location.hash === '#v505-topic-07') location.replace('releases.html#v505-topic-07');
+
+if (['product', 'architecture'].includes(document.body.dataset.page) && location.hash === '#v505-topic-06') location.replace('releases.html#v505-topic-06');
+
+if (['product', 'architecture'].includes(document.body.dataset.page) && location.hash === '#v505-topic-01') location.replace('releases.html#v505-topic-01');
+
+if (['product', 'architecture'].includes(document.body.dataset.page) && location.hash === '#v505-topic-02') location.replace('releases.html#v505-topic-02');
+
+if (['product', 'architecture'].includes(document.body.dataset.page) && location.hash === '#v505-topic-04') location.replace('releases.html#v505-topic-04');
+
+if (['product', 'architecture'].includes(document.body.dataset.page) && location.hash === '#v505-ui') location.replace('releases.html#v505-ui');
+
+if (['product', 'architecture'].includes(document.body.dataset.page) && location.hash === '#v505-topic-09') location.replace('releases.html#v505-topic-09');
+
+if (['product', 'architecture'].includes(document.body.dataset.page) && location.hash === '#v505-context') location.replace('releases.html#v505-context');
+
+// Keep previous release bookmarks after moving the homepage section.
+if (document.body.dataset.page === 'home' && location.hash === '#v505-release') location.replace('releases.html#v505-release');
+
+(function () {
+  function openMovedRelease() {
+    if (document.body.dataset.page !== 'releases' || !location.hash) return;
+    var entry = document.getElementById('v505-release');
+    var target = document.getElementById(location.hash.slice(1));
+    if (!entry || !target) return;
+    if (entry.contains(target) || target.id === 'v505-history') {
+      entry.open = true; if (target !== entry) target.scrollIntoView();
+    }
+  }
+  openMovedRelease(); window.addEventListener('hashchange', openMovedRelease);
+})();

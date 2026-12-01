@@ -6,18 +6,20 @@
     var id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
     var target = document.getElementById(id);
-    var entry = target && target.closest('details.release-history-entry');
-    if (!entry && target && /^v\d+-history$/.test(target.id)) {
-      entry = document.getElementById(target.id.replace('-history', '-release'));
+    if (!target) return;
+    if (/^v\d+-history$/.test(target.id)) {
+      target = document.getElementById(target.id.replace('-history', '-release')) || target;
     }
-    if (!entry) return;
-    entry.open = true;
-    var ancestor = target.parentElement;
-    while (ancestor && ancestor !== entry) {
-      if (ancestor.tagName === 'DETAILS') ancestor.open = true;
+    var needsScroll = false;
+    var ancestor = target;
+    while (ancestor) {
+      if (ancestor.tagName === 'DETAILS') {
+        needsScroll = true;
+        ancestor.open = true;
+      }
       ancestor = ancestor.parentElement;
     }
-    requestAnimationFrame(function () { target.scrollIntoView(); });
+    if (needsScroll) requestAnimationFrame(function () { target.scrollIntoView(); });
   }
   openHistoryBookmark();
   window.addEventListener('hashchange', openHistoryBookmark);

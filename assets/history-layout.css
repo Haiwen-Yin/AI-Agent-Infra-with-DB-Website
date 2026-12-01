@@ -1,4 +1,8 @@
 /* Shared archived release layout; keep the site's existing palette and panels. */
+.release-archive { margin-top: 24px; min-width: 0; }
+.release-archive > summary { cursor: pointer; font-weight: 800; }
+.release-archive > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.release-archive[open] > summary { margin-bottom: 18px; }
 .release-history-unified > summary { align-items: center; }
 .release-history-unified[open] > summary { padding-bottom: 22px; border-bottom: 1px solid var(--border); }
 .history-layout { display: grid; gap: 24px; padding-top: 4px; }
