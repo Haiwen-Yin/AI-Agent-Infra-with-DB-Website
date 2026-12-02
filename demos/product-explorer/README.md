@@ -24,7 +24,7 @@ python3 -m http.server 18120 --bind 127.0.0.1
 | --- | --- |
 | `index.html` | 一次工作的流转、章节目录、12 项功能图谱 |
 | `knowledge.html` | 授权检索、回答表达与边界、页面与资产入口、知识入库、记忆与上下文、Agent 私有记忆、官方事件采集、故障复盘草稿、上下文依据 |
-| `collaboration.html` | 责任交接、执行图与循环、任务来源、分支合并与 DB4A2A 共享上下文 |
+| `collaboration.html` | 责任交接、执行图与循环、任务来源、分支合并、接收 Agent 的工作区权限与单条上下文读取授权 |
 | `governance.html` | 双主体授权、身份与撤销、业务权限弹窗、治理与审计 |
 | `runtime.html` | 请求生命周期、未知结果与恢复、最终传输检查 |
 | `integrations.html` | Skill 与工具、协议与网关 |
