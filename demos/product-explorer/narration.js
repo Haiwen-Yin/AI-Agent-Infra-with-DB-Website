@@ -7,7 +7,7 @@ window.CXNarration = {
   "generated_at": "2026-12-02T12:55:47.483532+00:00",
   "gap_seconds": 0.3,
   "script_sha256": "ccdfbbeed20e19099063040de2981896ae14df47283bbaeba66608eee1bf2eff",
-  "content_file_sha256": "0b561dcce76a1c2ebeda0525525bdaf3e51b2e0a02c4e64dfc82c639eea0aece",
+  "content_file_sha256": "b44644a9a4a7c35180653b8f2f89acd380c8fd3d36fd047e3edd6b0ec9b47929",
   "entries": {
     "index/introduction/0": {
       "text": "川序是以数据库为权威状态源的企业智能体基础设施。它连接身份、知识、任务、协作和执行证据，让团队能够核对谁在负责、依据是什么、工作到了哪一步。接下来，我们从一次工作的流转，了解川序如何运行。",
@@ -553,7 +553,7 @@ window.CXNarration = {
       "src": "assets/narration/collaboration-db4a2a-03.mp3",
       "duration": 25.56,
       "sha256": "9d6032ebec61239f23c3f2aab0768cce51b40f2e654b13892af8f6799f7b0cf8",
-      "content_sha256": "c139c0509f7301e797d7767af85799a7554e23a1d34ffd6a7aa32bd3a14fbda8"
+      "content_sha256": "2aef8c517c8a3b4bc8848687c147e43c554eb1edac5e9c41021d6a1f076fd5e4"
     },
     "collaboration/db4a2a/3": {
       "text": "在智能体业务权限中，为接收方设置分配范围的工作区读取权限。打开单条上下文读取授权，填入工作区和上下文的编号，授予读取权限。协作结束后可在这里撤销。",
