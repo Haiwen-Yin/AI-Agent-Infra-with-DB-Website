@@ -1,4 +1,4 @@
-/* Product explanations based on the Chuanxu v5.0.6 implementation and product guides. */
+/* Product explanations based on the Chuanxu v5.0.7 implementation and product guides. */
 (() => {
   const node = (id, title, sub, icon = 'box') => ({ id, title, sub, icon });
   const step = (title, business, technical, active, event) => ({ title, business, technical, active: active.split(' '), event });
@@ -142,7 +142,7 @@
         scene('db4a2a', '共享上下文协作', '从精确任务来源到分支决定、结果检查点和关系复查。', [node('agentA','Agent A','请求 · 来源修订','user'),node('envelope','创建任务信封','Task · Context Ref','send'),node('db','数据库权威记录','来源 · 分支 · 运行','database'),node('agentB','Agent B','以自身身份读取','user'),node('branch','预览分支差异','逐条采纳 / 省略','branches'),node('receipt','合并检查点与回执','原 Task · 结果引用','check')], [
           step('把工作关联到共同的数据平面。','来源、任务和上下文保留在获准的数据库中。','任务可保留原始消息或精确来源修订；没有来源记录时保留缺口，不从同一频道或 Trace 推断因果。','agentA','DISPATCH → authorized source'),
           step('传引用，也传清楚预期。','信封包含任务、上下文、摘要、预期版本与范围。','任务 ID、上下文引用、摘要、预期版本、范围与分支策略共同绑定协作契约。无效引用或分支请求返回 HTTP 400。','envelope','ENVELOPE → precise references'),
-          step('保留一份权威状态。','接收者可以核对来源，而不必依赖复制过来的整段聊天。','有界属性图沿任务、分支、派发与结果记录展开。获准读取任务的审阅者可核对精确派发的发送方、接收方、上下文引用和快照摘要；上下文正文仍按独立权限读取。图是只读投影，不授予权限，也不证明记录之外的因果。','db','SOURCE → authorized dispatch audit'),
+          step('保留一份权威状态。','接收者可以核对来源，而不必依赖复制过来的整段聊天。','有界属性图沿任务、分支、派发与结果记录展开。获准读取任务的审阅者可核对精确派发的双方身份、上下文引用和快照摘要；上下文正文仍按独立权限读取。图是只读投影，不授予权限，也不证明记录之外的因果。','db','SOURCE → authorized dispatch audit'),
           step('让接收 Agent 读取这一条上下文。','在智能体业务权限中为 Agent B 设置所需的 ASSIGNED 工作区读取权限。','打开“单条上下文读取授权”，填写工作区 ID、上下文 ID 和修改原因，选择“授予读取”并保存。协作结束后可在此撤销。','agentB','READ → recipient authority'),
           step('默认不改来源，派生要有决定。','需要工作分支时明确授权，合并回原分支也单独决定。','先按共同分叉点预览，再逐条采纳或省略并填写理由；输入变化时要求重新预览，结果检查点与合并证据一并提交。','branch','BRANCH → explicit policy'),
           step('结果仍然回到原工作。','Task、上下文与结果关联，继续工作的 Agent 可核对真实进展。','合并记录关联原任务、来源摘要和结果检查点；没有已登记的外部回执时，业务结果仍保持未观测。','receipt','RECEIPT → original work linked'),
@@ -296,11 +296,27 @@
     step('企业内部接入，就应遵守组织规则。','接受责任人、安全域、模型工具、审批和撤销管理。必需能力缺失时阻断受影响动作并报告。','不得换凭据、换域或新实例绕过；可信运行配置和外部出口控制需由运行方落实，不能仅靠说明文字。','respect','POLICY → obey current organizational authority'),
     step('结束汇报，要给出真实回执。','按验收条件区分完成、部分、受阻和未知，引用工作记录及必要记忆。','入队不等于完成，组装不证明模型已收到；结果未知先核对原幂等键，不能盲目重发写入。','finish','FINISH → evidence-bound outcome'),
   ]));
+  pages.collaboration.intro += ' 在任务尝试中复查执行证据，并从已提交的检查点接续。';
+  pages.collaboration.scenes.push(scene('attempt-evidence','任务证据与接续','从一次任务尝试核对原文、执行和接收回执。',[
+    node('attempt','打开任务尝试','检索 · 组装 · 输入','search'),
+    node('quote','核对来源段落','原始修订 · 行号 · 摘要','book'),
+    node('resume','接收原检查点','同一 Agent · 新实例','key'),
+    node('reuse','复用合格准备','精确来源 · 输入约束','layers'),
+    node('receipt','查看模型回执','本次输入 · 实际用量','pulse'),
+    node('review','核验交付','规格 · 提交 · 复测包','check'),
+  ],[
+    step('从任务详情选定一次执行尝试。','按阶段核对检索、组装、输入回执和恢复证据。','缺少记录时保持未观测。发送、用量与执行结果沿原记录关联。','attempt','ATTEMPT → recorded stages'),
+    step('打开实际引用的来源段落。','按原始修订和行范围回读正文。','每次读取都重验当前权限。固定 Git 内容可跳到原提交。','quote','SOURCE → exact revision'),
+    step('由同一 Agent 的新实例接续。','先预检、再回读检查点，然后确认接收。','原尝试存在未核清的发送时，先核对实际结果。','resume','RESUME → checkpoint acknowledged'),
+    step('连续回合可以复用已准备的上下文。','Work、来源快照与模型约束匹配时显式复用。','动态检索查询当前数据。每次发送保留独立回执。','reuse','PREPARE → authorized reuse'),
+    step('每次模型发送都有自己的回执。','对照本次实际输入与供应商返回的用量。','未返回的 Token 保持未知。准备复用与供应商缓存命中分别记录。','receipt','MODEL → observed usage'),
+    step('用复测证据审核缺陷结案。','在同一任务定位复现、规格和修复提交。','审阅人核对当前通过记录及受测包摘要。失败记录仍可追查。','review','REVIEW → tested package evidence'),
+  ]));
   const chapterIntroductions = Object.fromEntries(chapters.slice(1).map(chapter => [chapter.id, {
     id: 'chapter-introduction', name: '本页导览',
     steps: [{ title: chapter.name, business: pages[chapter.id].intro,
       technical: `依次介绍：${pages[chapter.id].scenes.map(scene => scene.name).join('、')}。`,
       active: [], event: 'CHAPTER INTRODUCTION' }],
   }]));
-  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.0.6' };
+  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.0.7' };
 })();
