@@ -460,3 +460,5 @@ body[data-page="founder"] main .section h2 { margin-bottom: 0; }
 .release-history-content { margin-top: 20px; }
 .release-history-content > p { margin-bottom: 20px; }
 @media (max-width: 760px) { .release-history-entry > summary { grid-template-columns: minmax(0, 1fr) 24px; gap: 10px; } .release-history-title { grid-row: 2; } .release-history-indicator { grid-column: 2; grid-row: 1; } }
+
+#v508-upgrade { overflow-wrap: anywhere; }
