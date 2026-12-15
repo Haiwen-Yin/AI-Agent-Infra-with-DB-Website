@@ -462,3 +462,28 @@ body[data-page="founder"] main .section h2 { margin-bottom: 0; }
 @media (max-width: 760px) { .release-history-entry > summary { grid-template-columns: minmax(0, 1fr) 24px; gap: 10px; } .release-history-title { grid-row: 2; } .release-history-indicator { grid-column: 2; grid-row: 1; } }
 
 #v508-upgrade { overflow-wrap: anywhere; }
+
+#v510-upgrade { overflow-wrap: anywhere; }
+/* Shared text links */
+body main a:has(.site-link-arrow):not(.panel),
+body main a.home-guide h3,
+body main a.product-direction .product-direction-action {
+  color: var(--blue);
+}
+body main a:has(.site-link-arrow):not(.panel, .button):hover {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+body main a .site-link-arrow {
+  color: var(--blue);
+  display: inline-block;
+  flex: none;
+  margin-inline-start: .35em;
+  font: 600 1em/1 system-ui, sans-serif;
+  white-space: nowrap;
+}
+body main a:is(.button, .history-feature-link) .site-link-arrow { margin-inline-start: 0; }
+body main a.history-feature-link { justify-content: flex-start; }
+body main a.history-feature-link > .site-link-arrow { margin-left: 0; }
+body main a.product-direction .product-direction-action { justify-content: flex-start; }
+body main a:has(.site-link-arrow):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
