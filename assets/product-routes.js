@@ -87,12 +87,11 @@
   "v508-topic-04": "releases.html#v508-topic-04",
   "v508-topic-05": "releases.html#v508-topic-05",
   "v508-ui": "releases.html#v508-ui",
-  "v510-topic-01": "product-knowledge.html#v510-topic-01",
-  "v510-topic-02": "product-agents.html#v510-topic-02",
-  "v510-topic-03": "product-agents.html#v510-topic-03",
-  "v510-topic-04": "product-operations.html#v510-topic-04",
-  "v510-topic-05": "product-operations.html#v510-topic-05",
-  "v510-ui": "product-operations.html#v510-ui",
+  "v511-topic-01": "product-operations.html#v511-topic-01",
+  "v511-topic-02": "product-agents.html#v511-topic-02",
+  "v511-topic-03": "product-operations.html#v511-topic-03",
+  "v511-topic-04": "product-operations.html#v511-topic-04",
+  "v511-ui": "product-operations.html#v511-ui",
   "wallboard": "product-models.html#wallboard",
   "work": "product-collaboration.html#work"
 };
