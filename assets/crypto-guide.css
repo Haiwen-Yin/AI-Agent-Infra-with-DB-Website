@@ -1,0 +1,48 @@
+#cryptography .cg-intro{gap:14px}
+#cryptography .panel{padding:20px}
+#cryptography .panel h3{font-size:18px}
+#cryptography .panel p{font-size:15px;margin:10px 0 0}
+#cryptography .cg-filters,.cg-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#cryptography :is(input,select,button){font:inherit;font-size:14px;padding:10px 12px;border-radius:8px;border:1px solid var(--border);color:var(--text);background:var(--surface-strong);min-width:0}
+#cryptography input{flex:1 1 180px}
+#cryptography button{color:var(--blue);font-weight:700;cursor:pointer}
+#cryptography .cg-tools{justify-content:space-between;margin:10px 0;font:14px var(--font-mono);color:var(--secondary)}
+#cryptography .cg-print{font-family:var(--font-ui);background:none;border:0}
+#cryptography table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--surface-strong);font-size:14px;line-height:1.65}
+#cryptography :is(td,th){padding:14px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+#cryptography thead th{background:var(--navy);color:white}
+#cryptography th:first-child{width:24%}
+#cryptography th:nth-child(2){width:17%}
+#cryptography th:nth-child(4){width:18%}
+#cryptography small{display:block;color:var(--secondary);font-weight:400;font-size:13px;margin-bottom:3px}
+#cryptography td:nth-child(2){color:var(--secondary)}
+#cryptography .tested{color:var(--green)}
+#cryptography .limited{color:var(--warning)}
+#cryptography .cg-note{border-left:3px solid var(--blue);background:var(--surface);padding:16px}
+#cryptography li{margin-bottom:10px}
+#cryptography li::marker{color:var(--blue);font-weight:700}
+@media screen and (max-width:1100px){
+ #cryptography .cg-intro{grid-template-columns:1fr}
+ #cryptography thead{display:none}
+ #cryptography :is(table,tbody,tr,th,td){display:block;width:100%!important;border:none;padding:0}
+ #cryptography tr{padding:15px 18px;border-bottom:1px solid var(--border)}
+ #cryptography tr[hidden]{display:none}
+ #cryptography td{margin-top:6px}
+ #cryptography tbody th{font-size:16px}
+}
+@media screen and (max-width:620px){
+ #cryptography input{flex-basis:100%}
+ #cryptography select{flex:1}
+ #cryptography :is(select,button){padding:9px 6px;font-size:13px}
+}
+@media print{
+ @page{size:A4;margin:12mm}
+ body.cg-printing :is(.site-header,.site-footer,.skip-link,.page-hero,.side-nav,.cg-filters,.cg-tools,.cg-empty,[data-managed-work-section],.detail-block:not(#cryptography)){display:none!important}
+ body.cg-printing :is(.container,.detail-content,.detail-grid,.section,#cryptography){display:block;max-width:none;width:100%;padding:0;margin:0;overflow:visible}
+ body.cg-printing,body.cg-printing #cryptography *{background:white!important;color:#102033!important;box-shadow:none!important;font-size:9pt;line-height:1.4}
+ body.cg-printing #cryptography h2{font-size:17pt}
+ body.cg-printing #cryptography h3{font-size:12pt;margin:12px 0 4px;break-after:avoid}
+ body.cg-printing #cryptography tr[hidden]{display:table-row!important}
+ body.cg-printing #cryptography :is(th,td,.panel){padding:6px}
+ body.cg-printing #cryptography :is(tr,.panel,li){break-inside:avoid}
+}
