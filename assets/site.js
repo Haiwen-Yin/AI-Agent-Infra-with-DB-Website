@@ -472,3 +472,31 @@ if (document.body.dataset.page === 'home' && location.hash === '#v511-release') 
   }
   openMovedRelease(); window.addEventListener('hashchange', openMovedRelease);
 })();
+
+if (['product', 'architecture'].includes(document.body.dataset.page) && location.hash === '#v512-topic-03') location.replace('releases.html#v512-topic-03');
+
+if (['product', 'architecture'].includes(document.body.dataset.page) && location.hash === '#v512-topic-01') location.replace('releases.html#v512-topic-01');
+
+if (['product', 'architecture'].includes(document.body.dataset.page) && location.hash === '#v512-topic-02') location.replace('releases.html#v512-topic-02');
+
+if (['product', 'architecture'].includes(document.body.dataset.page) && location.hash === '#v512-topic-04') location.replace('releases.html#v512-topic-04');
+
+if (['product', 'architecture'].includes(document.body.dataset.page) && location.hash === '#v512-ui') location.replace('releases.html#v512-ui');
+
+if (['product', 'architecture'].includes(document.body.dataset.page) && location.hash === '#v512-context') location.replace('releases.html#v512-context');
+
+// Keep previous release bookmarks after moving the homepage section.
+if (document.body.dataset.page === 'home' && location.hash === '#v512-release') location.replace('releases.html#v512-release');
+
+(function () {
+  function openMovedRelease() {
+    if (document.body.dataset.page !== 'releases' || !location.hash) return;
+    var entry = document.getElementById('v512-release');
+    var target = document.getElementById(location.hash.slice(1));
+    if (!entry || !target) return;
+    if (entry.contains(target) || target.id === 'v512-history') {
+      entry.open = true; if (target !== entry) target.scrollIntoView();
+    }
+  }
+  openMovedRelease(); window.addEventListener('hashchange', openMovedRelease);
+})();
